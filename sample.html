@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Something Special for You</title>
+    <style>
+        :root {
+            --primary-pink: #ff4da6;
+            --dark-bg: #0f0014;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at center, #2c003e 0%, #000 100%);
+            color: white;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .screen {
+            position: absolute;
+            width: 90%;
+            max-width: 400px;
+            padding: 30px;
+            text-align: center;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 77, 166, 0.3);
+            transition: all 0.5s ease-in-out;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .hidden { opacity: 0; transform: scale(0.8); pointer-events: none; }
+        .active { opacity: 1; transform: scale(1); pointer-events: all; }
+
+        .icon { font-size: 80px; margin-bottom: 20px; }
+        h2 { font-size: 1.5rem; margin-bottom: 10px; color: var(--primary-pink); }
+        p { font-size: 1rem; color: #ddd; line-height: 1.5; }
+
+        .btn {
+            background: linear-gradient(45deg, #ff0080, #ff67b4);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(255, 0, 128, 0.4);
+            transition: 0.3s;
+        }
+
+        .btn:active { transform: scale(0.95); }
+
+        /* Moving No Button Styles */
+        #noBtn {
+            background: #444;
+            position: absolute;
+            transition: 0.1s;
+        }
+
+        .balloon-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .balloon {
+            width: 60px;
+            height: 70px;
+            background: var(--primary-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            position: relative;
+            animation: sway 2s infinite alternate;
+        }
+
+        @keyframes sway {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+
+        /* Floating background hearts */
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 77, 166, 0.2);
+            font-size: 20px;
+            z-index: -1;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="screen active" id="s1">
+        <div class="icon">🧸</div>
+        <h2>I have something special to tell you...</h2>
+        <p>Something that will change everything ✨</p>
+        <button class="btn" onclick="next(1, 2)">❤️ Tap to Begin</button>
+    </div>
+
+    <div class="screen hidden" id="s2">
+        <div class="icon">💜</div>
+        <h2>Do you like surprises?</h2>
+        <p>I promise it's worth it...</p>
+        <button class="btn" onclick="next(2, 3)">Yes! ✨</button>
+    </div>
+
+    <div class="screen hidden" id="s3">
+        <h2>This is what I want to say for so long...</h2>
+        <div class="balloon-container">
+            <div class="balloon">I</div>
+            <div class="balloon" style="background: #d400ff;">Love</div>
+            <div class="balloon" style="background: #8000ff;">You</div>
+        </div>
+        <button class="btn" onclick="next(3, 4)">Next ❤️</button>
+    </div>
+
+    <div class="screen hidden" id="s4">
+        <h2>From the first day I met you...</h2>
+        <p style="text-align: justify; font-size: 0.9rem;">
+            Main share krna chaaah rha tha bht dinoon sy k i have feelings for you. 
+            Agr, aap agree kreen to hm aagy baat krky sb sort out krskty hain, 
+            Baaaki, if u like someone else, or aapko mujhsy kchh carry on nhi krna to aap bagyr ksi fikr ky keh skti hain. 
+            Aap easy leen, time lena chahti hain to time leen. 
+            And options yhi hain k aap jo choose kreenn, even aap agr kaheen to aapky jawaab ka wait bhi krskta hun main. 
+            Bs, i wanted you to know k will you be mine all my heart. 
+            If u agreed then we will make it easier and more beautiful.
+        </p>
+        <div style="margin-top: 30px; position: relative; height: 100px;">
+            <button class="btn" id="yesBtn" onclick="next(4, 5)">Yes, Forever! ❤️</button>
+            <button class="btn" id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div class="screen hidden" id="s5">
+        <div class="icon">💍</div>
+        <h2>I knew it!</h2>
+        <p>You've made me the happiest person today. Let's make it beautiful together. ✨</p>
+    </div>
+
+    <script>
+        function next(curr, next) {
+            document.getElementById('s' + curr).classList.remove('active');
+            document.getElementById('s' + curr).classList.add('hidden');
+            document.getElementById('s' + next).classList.remove('hidden');
+            document.getElementById('s' + next).classList.add('active');
+            
+            if(next === 5) createHearts(50);
+        }
+
+        // No Button Logic
+        const noBtn = document.getElementById('noBtn');
+        const moveButton = () => {
+            const maxX = window.innerWidth - noBtn.offsetWidth - 40;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 40;
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        };
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveButton(); });
+
+        // Background Animation
+        function createHearts(num) {
+            for (let i = 0; i < num; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'bg-heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                document.body.appendChild(heart);
+            }
+        }
+        createHearts(15); // Initial subtle hearts
+    </script>
+</body>
+</html>
